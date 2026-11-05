@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="내 패턴을 학습하는 AI와 가위바위보 대결">
+  <title>마음을 읽는 AI | 가위바위보 대결</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <p class="logo">마음을 읽는 AI</p>
+    <button id="muteBtn" class="mute" aria-pressed="false">소리 켜짐</button>
+  </header>
+
+  <main class="arena" id="arena">
+    <!-- 체력 바 -->
+    <div class="bars">
+      <div class="fighter me">
+        <p class="name">나</p>
+        <div class="hp"><div class="hp-fill" id="myHp"></div></div>
+        <p class="streak" id="myStreak"></p>
+      </div>
+      <p class="vs">VS</p>
+      <div class="fighter ai">
+        <p class="name">AI</p>
+        <div class="hp"><div class="hp-fill" id="aiHp"></div></div>
+        <p class="streak" id="aiStreak"></p>
+      </div>
+    </div>
+
+    <!-- 손 대결 무대 -->
+    <div class="stage">
+      <div class="hand me-hand" id="myHand">✊</div>
+      <p class="callout" id="callout">준비</p>
+      <div class="hand ai-hand" id="aiHand">✊</div>
+    </div>
+
+    <p class="speech" id="speech">당신의 패턴, 금방 알아낼 수 있을 것 같네요.</p>
+
+    <!-- 선택 버튼 -->
+    <div class="controls" role="group" aria-label="낼 손 고르기">
+      <button class="move" data-move="0"><span class="emoji">✌️</span>가위<kbd>1</kbd></button>
+      <button class="move" data-move="1"><span class="emoji">✊</span>바위<kbd>2</kbd></button>
+      <button class="move" data-move="2"><span class="emoji">✋</span>보<kbd>3</kbd></button>
+    </div>
+
+    <!-- AI의 속마음 -->
+    <section class="mind" aria-live="polite">
+      <h2>이번 판 AI의 예측</h2>
+      <p class="mind-note">AI는 당신이 고르기 전에 이미 이 확률로 결정했습니다.</p>
+      <div class="pred">
+        <span>가위</span><div class="pbar"><i id="p0"></i></div><b id="t0">33%</b>
+      </div>
+      <div class="pred">
+        <span>바위</span><div class="pbar"><i id="p1"></i></div><b id="t1">33%</b>
+      </div>
+      <div class="pred">
+        <span>보</span><div class="pbar"><i id="p2"></i></div><b id="t2">33%</b>
+      </div>
+      <dl class="mini-stats">
+        <div><dt>진행한 판</dt><dd id="rounds">0</dd></div>
+        <div><dt>AI 예측 적중률</dt><dd id="hitRate">-</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- 시작 화면 -->
+  <div class="overlay" id="startScreen">
+    <div class="panel">
+      <p class="panel-sub">가위바위보 대결</p>
+      <h1>마음을 읽는<br>AI를 이겨라</h1>
+      <p>이 AI는 당신이 지금까지 낸 손을 기억하고, 다음에 뭘 낼지 예측합니다. 무작위로 내는 것 같아도 사람에게는 습관이 있습니다.</p>
+      <p>지면 체력이 20씩 줄고, 먼저 다섯 번 지는 쪽이 패배합니다.</p>
+      <button class="big-btn" id="startBtn">대결 시작</button>
+    </div>
+  </div>
+
+  <!-- 결과 화면 -->
+  <div class="overlay" id="resultScreen" hidden>
+    <div class="panel">
+      <p class="panel-sub" id="resultSub"></p>
+      <h1 id="resultTitle"></h1>
+      <p id="resultText"></p>
+      <dl class="result-stats">
+        <div><dt>총 판 수</dt><dd id="rRounds"></dd></div>
+        <div><dt>AI 적중률</dt><dd id="rHit"></dd></div>
+        <div><dt>가장 많이 낸 손</dt><dd id="rFav"></dd></div>
+      </dl>
+      <button class="big-btn" id="retryBtn">다시 도전</button>
+    </div>
+  </div>
+
+  <!-- 원리 설명 -->
+  <section class="how">
+    <h2>AI는 어떻게 내 마음을 읽을까요</h2>
+    <div class="how-grid">
+      <p>AI는 당신이 직전에 낸 두 손 다음에 무엇을 냈는지 표로 기록합니다. 예를 들어 바위, 바위 다음에 보를 자주 냈다면, 다음에 또 바위, 바위가 나왔을 때 보를 예상하고 가위를 냅니다.</p>
+      <p>기록이 적을 때는 직전 한 손만 보거나 전체 빈도를 함께 섞어서 판단합니다. 자연어 처리에서 다음 단어를 예측하는 n-gram 언어 모델과 같은 원리입니다.</p>
+      <p>이기는 방법은 하나입니다. 패턴을 만들지 않는 것. 그런데 생각보다 정말 어렵습니다. 진짜 무작위로 내는 사람은 AI를 상대로 평균 3분의 1을 이기게 됩니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>HTML, CSS, JavaScript로 만들었습니다. 예측 모델도 라이브러리 없이 직접 구현했습니다.</p>
+    <p>만든 사람 장준원, <a href="https://github.com/jangjunwon-dev" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
