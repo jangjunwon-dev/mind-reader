@@ -272,7 +272,7 @@ h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.15; }
 
 .result-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
   gap: 0.5rem;
   margin-top: 1.25rem;
 }
@@ -316,4 +316,67 @@ footer a { color: var(--me); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== 난이도 ===== */
+.diff-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--me);
+}
+.diff-badge[data-level="normal"] { background: var(--gold); }
+.diff-badge[data-level="hard"] { background: var(--ai); color: var(--text); }
+
+.panel .diff-title { color: var(--text); font-weight: 700; margin: 1.1rem 0 0.5rem; }
+
+.diffs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.diff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-height: 4.2rem;
+  padding: 0.6rem 0.4rem;
+  border: 2px solid var(--soft);
+  border-radius: 14px;
+  background: transparent;
+  transition: transform 0.1s, background 0.15s;
+}
+.diff b { font-family: var(--display); font-weight: 400; font-size: 1.25rem; }
+.diff-rec { font-size: 0.8rem; color: var(--soft); }
+.diff:hover { background: rgba(255, 255, 255, 0.06); }
+.diff[aria-checked="true"] { transform: translateY(-2px); }
+.diff[data-diff="easy"][aria-checked="true"] { border-color: var(--me); background: rgba(59, 224, 255, 0.15); }
+.diff[data-diff="normal"][aria-checked="true"] { border-color: var(--gold); background: rgba(255, 210, 63, 0.15); }
+.diff[data-diff="hard"][aria-checked="true"] { border-color: var(--ai); background: rgba(255, 61, 127, 0.18); }
+.diff[aria-checked="true"] .diff-rec { color: var(--text); }
+
+.panel .diff-desc { min-height: 3.4em; margin-top: 0.6rem; font-size: 0.95rem; }
+
+.result-btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem; }
+.ghost-btn {
+  margin-top: 1.25rem;
+  padding: 0.8rem 1.6rem;
+  border: 2px solid var(--soft);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+}
+.ghost-btn:hover { border-color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .diff { transition: none; }
+  .diff[aria-checked="true"] { transform: none; }
 }

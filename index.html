@@ -13,7 +13,7 @@
 <body>
 
   <header class="top">
-    <p class="logo">마음을 읽는 AI</p>
+    <p class="logo">마음을 읽는 AI <span class="diff-badge" id="diffBadge">보통</span></p>
     <button id="muteBtn" class="mute" aria-pressed="false">소리 켜짐</button>
   </header>
 
@@ -76,6 +76,13 @@
       <h1>마음을 읽는<br>AI를 이겨라</h1>
       <p>이 AI는 당신이 지금까지 낸 손을 기억하고, 다음에 뭘 낼지 예측합니다. 무작위로 내는 것 같아도 사람에게는 습관이 있습니다.</p>
       <p>지면 체력이 20씩 줄고, 먼저 다섯 번 지는 쪽이 패배합니다.</p>
+      <p class="diff-title" id="diffLabel">난이도</p>
+      <div class="diffs" id="diffGroup" role="radiogroup" aria-labelledby="diffLabel">
+        <button class="diff" role="radio" data-diff="easy" aria-checked="false"><b>쉬움</b><span class="diff-rec">기록 없음</span></button>
+        <button class="diff" role="radio" data-diff="normal" aria-checked="true"><b>보통</b><span class="diff-rec">기록 없음</span></button>
+        <button class="diff" role="radio" data-diff="hard" aria-checked="false"><b>어려움</b><span class="diff-rec">기록 없음</span></button>
+      </div>
+      <p class="diff-desc" id="diffDesc">직전 두 손까지 기억해서 다음 수를 예측합니다.</p>
       <button class="big-btn" id="startBtn">대결 시작</button>
     </div>
   </div>
@@ -90,8 +97,13 @@
         <div><dt>총 판 수</dt><dd id="rRounds"></dd></div>
         <div><dt>AI 적중률</dt><dd id="rHit"></dd></div>
         <div><dt>가장 많이 낸 손</dt><dd id="rFav"></dd></div>
+        <div><dt>난이도</dt><dd id="rDiff"></dd></div>
+        <div><dt>이 난이도 전적</dt><dd id="rRecord"></dd></div>
       </dl>
-      <button class="big-btn" id="retryBtn">다시 도전</button>
+      <div class="result-btns">
+        <button class="big-btn" id="retryBtn">다시 도전</button>
+        <button class="ghost-btn" id="changeDiffBtn">난이도 바꾸기</button>
+      </div>
     </div>
   </div>
 
@@ -101,6 +113,7 @@
     <div class="how-grid">
       <p>AI는 당신이 직전에 낸 두 손 다음에 무엇을 냈는지 표로 기록합니다. 예를 들어 바위, 바위 다음에 보를 자주 냈다면, 다음에 또 바위, 바위가 나왔을 때 보를 예상하고 가위를 냅니다.</p>
       <p>기록이 적을 때는 직전 한 손만 보거나 전체 빈도를 함께 섞어서 판단합니다. 자연어 처리에서 다음 단어를 예측하는 n-gram 언어 모델과 같은 원리입니다.</p>
+      <p>난이도에 따라 AI의 기억력과 실수가 달라집니다. 쉬움은 직전 한 손만 보고 절반 가까이 아무 손이나 내고, 보통은 두 손까지 기억합니다. 어려움은 세 손까지 기억하고, "AI가 방금 바위를 냈으니 나는 보를 내야지" 같은 내 대응 습관까지 학습하며 실수를 하지 않습니다.</p>
       <p>이기는 방법은 하나입니다. 패턴을 만들지 않는 것. 그런데 생각보다 정말 어렵습니다. 진짜 무작위로 내는 사람은 AI를 상대로 평균 3분의 1을 이기게 됩니다.</p>
     </div>
   </section>
